@@ -1,0 +1,606 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<script>
+(function(){
+const KEY='imtidad-demo-v1';
+const D=86400000,now=Date.now();
+const SEED={
+"members/u1":{orgId:"c1"},
+"orgs/c1":{type:"company",name:"شركة الأفق للتقنية",city:"الرياض",sector:"التقنية",about:"شركة تقنية تركز مسؤوليتها المجتمعية على تمكين الشباب رقميًا.",createdAt:now-40*D},
+"orgs/c2":{type:"company",name:"مجموعة الواحة للتجزئة",city:"جدة",sector:"التجزئة",createdAt:now-35*D},
+"orgs/n1":{type:"nonprofit",name:"جمعية تمكين الشباب",city:"الرياض",sector:"التوظيف",readiness:{score:79,dims:[4,3,3,3,3,3],at:now-30*D},createdAt:now-38*D},
+"orgs/n2":{type:"nonprofit",name:"جمعية بناء للتنمية",city:"الرياض",sector:"التعليم",readiness:{score:63,dims:[3,3,2,2,3,2],at:now-20*D},createdAt:now-30*D},
+"orgs/n3":{type:"nonprofit",name:"جمعية سند الأسرية",city:"جدة",sector:"الأسرة",readiness:{score:71,dims:[3,3,3,3,2,3],at:now-15*D},createdAt:now-25*D},
+"opps/o1":{orgId:"c1",title:"برنامج تأهيل الشباب لسوق العمل التقني",type:"training",focus:"التوظيف",problem:"يواجه الخريجون فجوة بين مهاراتهم ومتطلبات وظائف التقنية.",offer:"مدربون من فريق الشركة، ومنح للمتدربين، وفرص تدريب على رأس العمل.",criteria:["خبرة سابقة في برامج التدريب","حضور في مدينة الرياض","قدرة على متابعة الخريجين بعد البرنامج"],region:"الرياض",duration:"سنة",minReady:60,deadline:"2027-01-15",status:"matched",matchedApp:"a1",createdAt:now-28*D},
+"apps/a1":{oppId:"o1",orgId:"n1",pitch:"ندير برنامجًا للتأهيل الوظيفي منذ ثلاث سنوات، وخرّجنا 300 شاب.",outcomes:"تدريب 200 شاب وتوظيف 60% منهم خلال 6 أشهر.",readiness:79,status:"matched",scores:{fit:5,cap:4,impact:5},createdAt:now-24*D},
+"apps/a2":{oppId:"o1",orgId:"n2",pitch:"نعمل مع المدارس الثانوية في الأحياء الأقل حظًا.",outcomes:"تدريب 120 شابًا.",readiness:63,status:"notselected",scores:{fit:3,cap:3,impact:4},createdAt:now-23*D},
+"opps/o2":{orgId:"c2",title:"تمكين الأسر المنتجة من البيع في متاجرنا",type:"inkind",focus:"التمكين الاقتصادي",problem:"منتجات الأسر المنتجة لا تصل إلى قنوات بيع منظمة.",offer:"مساحات عرض في 10 فروع، وتدريب على التغليف والتسعير.",criteria:["قاعدة أسر منتجة مسجلة","فريق متابعة ميداني"],region:"جدة",duration:"سنة",minReady:60,deadline:"2026-12-20",status:"review",reviewAt:now-2*D,createdAt:now-14*D},
+"apps/a3":{oppId:"o2",orgId:"n3",pitch:"نخدم 400 أسرة منتجة مسجلة في جدة.",outcomes:"رفع دخل 100 أسرة بنسبة 30%.",readiness:71,status:"shortlisted",scores:{fit:5,cap:4,impact:4},createdAt:now-10*D},
+"apps/a4":{oppId:"o2",orgId:"n2",pitch:"لدينا برنامج للأسر في الرياض ونرغب بالتوسع.",outcomes:"تدريب 50 أسرة.",readiness:63,status:"shortlisted",scores:{fit:3,cap:3,impact:3},createdAt:now-9*D},
+"opps/o3":{orgId:"c1",title:"تجهيز معامل حاسب في مدارس الأحياء",type:"facilities",focus:"التعليم",problem:"ضعف التجهيزات التقنية في مدارس بعض الأحياء.",offer:"أجهزة حاسب وصيانة لمدة سنتين وتدريب للمعلمين.",criteria:["علاقة قائمة مع إدارة التعليم","خطة تشغيل للمعامل"],region:"الرياض",duration:"سنتان",minReady:50,deadline:"2027-02-01",status:"open",createdAt:now-5*D},
+"opps/o4":{orgId:"c1",title:"منح لمشاريع التطوع المهني",type:"volunteer",focus:"التطوع",problem:"خبرات موظفي الشركة لا تُستثمر في العمل المجتمعي.",offer:"ساعات تطوع مهني من 40 موظفًا في التسويق والتقنية والمالية.",criteria:["احتياج واضح لخبرات مهنية"],region:"المملكة",duration:"6 أشهر",minReady:0,deadline:"2027-01-30",status:"matched",matchedApp:"a5",createdAt:now-20*D},
+"apps/a5":{oppId:"o4",orgId:"n3",pitch:"نحتاج دعمًا في التحول الرقمي لخدماتنا.",outcomes:"إطلاق بوابة خدمات إلكترونية.",readiness:71,status:"matched",scores:{fit:4,cap:4,impact:4},createdAt:now-18*D},
+"partnerships/o1":{oppId:"o1",appId:"a1",companyOrg:"c1",nonprofitOrg:"n1",stage:6,status:"active",createdAt:now-20*D,
+ design:{problem:"فجوة بين مهارات الخريجين ومتطلبات وظائف التقنية.",activities:"برنامج تدريبي مكثف 12 أسبوعًا، وتدريب على رأس العمل، وإرشاد مهني.",outputs:"200 متدرب يكملون البرنامج.",outcomes:"توظيف 60% من الخريجين خلال 6 أشهر.",roleCompany:"توفير المدربين والمنح وفرص التدريب العملي.",roleNonprofit:"الاستقطاب والتنسيق والمتابعة بعد التخرج.",learning:"مراجعة ربعية للنتائج، وسؤال رئيسي: ما العوامل التي ترفع نسبة التوظيف؟",
+  costs:[{item:"مكافآت المدربين",amount:180000,payer:"company"},{item:"منح المتدربين",amount:240000,payer:"company"},{item:"فريق المتابعة",amount:60000,payer:"nonprofit"}],
+  indicators:[{name:"عدد المتدربين المكملين",unit:"متدرب",baseline:0,target:200},{name:"نسبة التوظيف",unit:"%",baseline:15,target:60},{name:"رضا جهات التوظيف",unit:"من 5",baseline:3,target:4.5}]},
+ approvals:{company:{at:now-17*D},nonprofit:{at:now-16*D}},designAt:now-16*D,
+ contract:{savedAt:now-12*D,cadence:"شهريًا",committee:[{name:"خالد العتيبي",side:"company",role:"رئيس اللجنة"},{name:"سارة القحطاني",side:"nonprofit",role:"عضو"},{name:"منسق امتداد",side:"operator",role:"ميسّر"}],escalation:["فريقا التنفيذ في الجهتين","لجنة الشراكة المشتركة","اللجنة التوجيهية للمنصة"]},
+ signatures:{company:{name:"خالد العتيبي",at:now-11*D},nonprofit:{name:"سارة القحطاني",at:now-10*D}},signedAt:now-10*D,
+ reviews:[{id:"r1",period:"الربع الأول",date:"2027-03-31",values:[70,28,3.6],learning:"الإقبال أعلى من المتوقع في مسار تطوير الويب.",challenges:"تأخر تجهيز القاعات أسبوعين.",side:"nonprofit"},{id:"r2",period:"الربع الثاني",date:"2027-06-30",values:[150,46,4.1],learning:"إشراك جهات التوظيف من البداية رفع نسبة التوظيف.",challenges:"تسرب 8% من المتدربين في الشهر الأول.",side:"company"}],
+ decision:{option:"expand",rationale:"تحقق 75% من مستهدف المتدربين و77% من مستهدف التوظيف في نصف المدة، ونقترح إضافة مسار تحليل البيانات.",status:"proposed",at:now-1*D,nonprofitView:{agree:true,note:"نوافق ونقترح رفع المستهدف إلى 300 متدرب.",at:now-1*D}}},
+"partnerships/o4":{oppId:"o4",appId:"a5",companyOrg:"c1",nonprofitOrg:"n3",stage:4,status:"active",createdAt:now-15*D,
+ design:{problem:"خدمات الجمعية ورقية وتستغرق وقتًا طويلًا.",outcomes:"تقليص زمن الخدمة إلى النصف.",costs:[],indicators:[{name:"متوسط زمن الخدمة",unit:"يوم",baseline:10,target:5}]},approvals:{company:{at:now-2*D}},contract:{},signatures:{},reviews:[]}
+};
+let store;try{store=JSON.parse(localStorage.getItem(KEY))}catch(e){}
+if(!store)store=JSON.parse(JSON.stringify(SEED));
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(store))}catch(e){}};
+const subs=[];const notify=()=>{save();subs.forEach(f=>f())};
+const dm=(a,b)=>{const o=Object.assign({},a);for(const k in b){const v=b[k];o[k]=(v&&typeof v==='object'&&!Array.isArray(v)&&a&&a[k]&&typeof a[k]==='object'&&!Array.isArray(a[k]))?dm(a[k],v):v}return o};
+const col=name=>({onSnapshot(next){const f=()=>next({docs:Object.keys(store).filter(k=>k.startsWith(name+'/')&&k.split('/').length===2).map(k=>({id:k.split('/')[1],exists:true,data:()=>store[k]}))});subs.push(f);setTimeout(f,0);return()=>{}}});
+const doc=p=>({set:async d=>{store[p]=JSON.parse(JSON.stringify(d));setTimeout(notify,0)},update:async d=>{if(!store[p])throw{code:'invalid_argument'};store[p]=dm(store[p],JSON.parse(JSON.stringify(d)));setTimeout(notify,0)},delete:async()=>{delete store[p];setTimeout(notify,0)}});
+window.__demoUse=async n=>(n==='db'?{collection:col,doc}:n==='user'?{id:async()=>'u1',isOwner:async()=>true}:null);
+window.__demo={as(org){store['members/u1']={orgId:org};notify();location.hash='#home'},reset(){store=JSON.parse(JSON.stringify(SEED));notify();location.hash='#home';location.reload()}};
+})();
+</script>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>امتداد — النسخة التجريبية</title>
+<link href="https://fonts.googleapis.com/css2?family=Readex+Pro:wght@300;400;600;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE: a working tool, calm and exact — the partnership file, not a brochure
+   IDEA: a journey line with six stations; the pilot lights the first three
+   PICTURE: the station line across the top of every view, "you are here" in gold
+   COLOUR and TYPE: ink #1C1733 header, light #FAF9FC work area, teal journey, gold now; Readex Pro
+   LAYOUT: dark band (logo, roles, station line) then one working column with thin rules */
+:root{color-scheme:light;--bg:#FAF9FC;--ink:#1C1733;--mut:#6B6585;--mut2:#4A4560;--line:#E4E1EE;--teal:#2A9D96;--tealt:#1F7A75;--lt:#8FD9D2;--gold:#C9A23F;--goldt:#7A5C12;--pur:#5B4FA3;--card:#FFFFFF;--warn:#B3261E}
+:root[data-theme=dark]{color-scheme:light}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 'Readex Pro',system-ui,sans-serif;overflow-x:clip}
+a{color:var(--tealt)}
+button,input,select,textarea{font:inherit;color:inherit}
+.top{background:var(--ink);color:#fff;padding:18px max(5vw,16px) 0}
+.bar{display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap}
+.who{display:flex;align-items:center;gap:10px;font-size:14px;color:#C9C4DE;flex-wrap:wrap}
+.who b{color:#fff;font-weight:600}
+.pill{border:1px solid #5C5480;border-radius:999px;padding:4px 12px;font-size:13px;color:#C9C4DE;background:none;cursor:pointer}
+.nav{display:flex;gap:4px;margin-top:18px;overflow-x:auto}
+.nav a{flex:none;color:#C9C4DE;text-decoration:none;padding:10px 14px;border-bottom:3px solid transparent;font-size:15px}
+.nav a[aria-current=page]{color:#fff;border-color:var(--teal);font-weight:600}
+.track{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:8px;padding:18px 0 22px;position:relative}
+.track:before{content:"";position:absolute;top:27px;right:6%;left:6%;height:3px;background:#3A3260}
+.track:after{content:"";position:absolute;top:27px;right:6%;width:var(--p,0%);height:3px;background:var(--teal);transition:width .3s}
+.steps4{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));border-top:1px solid var(--ink);margin-top:22px}
+.steps4 button{background:none;border:0;border-bottom:3px solid var(--line);padding:14px 4px;text-align:start;cursor:pointer;display:grid;gap:2px}
+.steps4 button b{font-size:15.5px}.steps4 button span{font-size:13px;color:var(--mut)}
+.steps4 button[aria-selected=true]{border-color:var(--gold)}
+.steps4 button:disabled{opacity:.45;cursor:not-allowed}
+.st{position:relative;z-index:1;display:flex;flex-direction:column;align-items:center;gap:6px;text-align:center;font-size:12.5px;color:#8F88AE}
+.st i{width:21px;height:21px;border-radius:50%;background:var(--ink);border:3px solid #3A3260}
+.st.on{color:#E7E4F2}.st.on i{border-color:var(--teal);background:var(--teal)}
+.st.now i{background:var(--gold);border-color:var(--gold);box-shadow:0 0 0 5px rgba(201,162,63,.25)}
+.st.now{color:#fff;font-weight:600}
+main{max-width:1180px;margin:0 auto;padding:clamp(24px,4vw,48px) max(5vw,16px) 64px}
+h1{font-size:clamp(26px,3.4vw,36px);line-height:1.2;margin:0 0 6px;font-weight:700;text-wrap:balance}
+h2{font-size:21px;margin:0 0 12px;font-weight:600}
+h3{font-size:17px;margin:0 0 6px;font-weight:600}
+.sub{color:var(--mut);margin:0 0 24px;max-width:70ch}
+.rule{border-top:1px solid var(--ink);padding-top:16px;margin-top:28px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:0;border-top:1px solid var(--line)}
+.cell{padding:18px 0 18px 20px;border-bottom:1px solid var(--line)}
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));border-top:1px solid var(--ink);margin-bottom:28px}
+.kpi{padding:16px 0 16px 16px;border-bottom:1px solid var(--line)}
+.kpi b{display:block;font-size:34px;line-height:1.1;font-weight:600}
+.kpi span{font-size:13px;color:var(--mut)}
+.list{border-top:1px solid var(--ink)}
+.row{display:flex;gap:16px;align-items:center;justify-content:space-between;padding:16px 0;border-bottom:1px solid var(--line);flex-wrap:wrap}
+.row .meta{font-size:13.5px;color:var(--mut)}
+.row button.linky{background:none;border:0;padding:0;text-align:start;cursor:pointer;color:var(--ink);font-weight:600;font-size:17px}
+.row button.linky:hover{color:var(--tealt)}
+.tag{display:inline-block;font-size:12.5px;padding:2px 10px;border-radius:999px;border:1px solid var(--line);color:var(--mut2);white-space:nowrap}
+.tag.t{border-color:var(--teal);color:var(--tealt)}.tag.g{border-color:var(--gold);color:var(--goldt)}.tag.p{border-color:var(--pur);color:var(--pur)}.tag.r{border-color:var(--warn);color:var(--warn)}
+.btn{text-decoration:none;display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:44px;padding:0 20px;border-radius:999px;border:1px solid var(--ink);background:var(--ink);color:#fff;cursor:pointer;font-weight:600;font-size:15px}
+.btn.ghost{background:transparent;color:var(--ink)}
+.btn.teal{background:var(--teal);border-color:var(--teal)}
+.btn.sm{min-height:36px;padding:0 14px;font-size:14px}
+.btn:disabled{opacity:.45;cursor:not-allowed}
+.btn:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible,.linky:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+form.f{display:grid;gap:18px;max-width:720px}
+.f label{display:grid;gap:6px;font-weight:600;font-size:15px}
+.f small{font-weight:400;color:var(--mut);font-size:13px}
+input,select,textarea{width:100%;font-size:16px;padding:11px 14px;border:1px solid #CFCAE0;border-radius:10px;background:#fff}
+textarea{min-height:110px;resize:vertical;line-height:1.6}
+.two{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:18px}
+.choice{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:16px}
+.opt{border:1px solid var(--line);border-radius:14px;padding:20px;background:#fff;cursor:pointer;text-align:start}
+.opt[aria-pressed=true]{border-color:var(--teal);box-shadow:inset 0 0 0 1px var(--teal)}
+.q{border-bottom:1px solid var(--line);padding:18px 0}
+.q .ops{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:8px;margin-top:10px}
+.q label{display:flex;gap:10px;align-items:flex-start;font-weight:400;font-size:14.5px;border:1px solid var(--line);border-radius:10px;padding:10px 12px;cursor:pointer;background:#fff}
+.q input{width:auto;margin-top:5px;accent-color:var(--teal)}
+.meter{height:10px;background:var(--line);border-radius:999px;overflow:hidden}
+.meter i{display:block;height:100%;background:var(--teal)}
+.big{font-size:56px;font-weight:700;line-height:1}
+.note{background:#fff;border:1px solid var(--line);border-radius:14px;padding:18px 20px;margin:18px 0}
+.note.g{border-color:var(--gold);background:#FBF6E8}
+.empty{padding:36px 0;color:var(--mut);border-bottom:1px solid var(--line)}
+.scroll{overflow-x:auto}
+table{width:100%;border-collapse:collapse;font-size:15px}
+th{text-align:start;font-weight:600;font-size:13px;color:var(--mut);padding:10px 8px;border-bottom:1px solid var(--ink);white-space:nowrap}
+td{padding:12px 8px;border-bottom:1px solid var(--line);vertical-align:middle}
+td.n{font-variant-numeric:tabular-nums;white-space:nowrap}
+td select{width:auto;padding:6px 8px;font-size:15px}
+.acts{display:flex;gap:8px;flex-wrap:wrap}
+.back{background:none;border:0;color:var(--tealt);cursor:pointer;padding:0;margin-bottom:14px;font-size:15px}
+.toast{position:fixed;inset-inline:0;bottom:20px;margin:auto;width:max-content;max-width:90vw;background:var(--ink);color:#fff;padding:12px 20px;border-radius:999px;font-size:14px;opacity:0;transform:translateY(10px);transition:.25s;pointer-events:none}
+.toast.on{opacity:1;transform:none}
+.banner.demo button{background:none;border:1px solid #5C5480;color:#fff;border-radius:999px;padding:2px 12px;margin:2px 4px;cursor:pointer;font:inherit;font-size:13px}
+.banner{background:#2C2550;color:#E7E4F2;font-size:13.5px;padding:8px max(5vw,16px);text-align:center}
+.foot{max-width:1180px;margin:0 auto;padding:0 max(5vw,16px) 40px;color:var(--mut);font-size:13px}
+@media(prefers-reduced-motion:reduce){.toast{transition:none}}
+@media(max-width:600px){.st span{font-size:11px}.track{gap:2px}.cell{padding-left:0}table{font-size:14px}
+.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--line)}.stack td{display:flow-root;border:0;padding:4px 0;padding-inline-start:7.5em}.stack td::before{content:attr(data-l);float:inline-start;width:7em;margin-inline-start:-7.5em;color:var(--mut);font-size:13px}}
+</style>
+</head>
+<body>
+<div class="banner demo">نسخة عرض: البيانات نموذجية وتُحفظ في متصفحك فقط. جرّب بدور:
+<button onclick="__demo.as('c1')">شركة</button><button onclick="__demo.as('n1')">جمعية</button><button onclick="location.hash='#operations'">الجهة المشغّلة</button><button onclick="__demo.reset()">إعادة ضبط البيانات</button></div>
+<header class="top">
+<div class="bar">
+<a href="#home" aria-label="امتداد — الرئيسية" style="display:flex"><svg role="img" aria-label="امتداد" width="133" height="34" viewBox="0 0 782 200"><g transform="translate(582.5,0.0)"><defs>
+<linearGradient id="hdrtp" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#3FBFB5"/><stop offset="1" stop-color="#2A9D96"/></linearGradient>
+<linearGradient id="hdrpp" x1="1" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#A59BEB"/><stop offset="1" stop-color="#7A6FD0"/></linearGradient>
+<linearGradient id="hdrgg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#E2BE5A"/><stop offset="1" stop-color="#C9A23F"/></linearGradient>
+<linearGradient id="hdrrb" x1="1" y1="0" x2="0" y2="0"><stop offset="0" stop-color="#2A9D96"/><stop offset=".55" stop-color="#5B4FA3"/><stop offset="1" stop-color="#7A6FD0"/></linearGradient>
+</defs><rect x="28" y="70" width="144" height="60" rx="30" fill="none" stroke="url(#hdrtp)" stroke-width="24" opacity=".9" transform="rotate(45 100 100)"/><rect x="28" y="70" width="144" height="60" rx="30" fill="none" stroke="url(#hdrpp)" stroke-width="24" opacity=".9" transform="rotate(-45 100 100)"/><circle cx="100" cy="100" r="11" fill="#C9A23F"/></g><g transform="translate(-14.8,177.3) scale(0.2273)"><path transform="translate(0,0) scale(1,-1)" d="M121 0Q101 0 83.0 11.5Q65 23 65 53Q65 83 83.0 94.5Q101 106 121 106H217Q268 106 295.0 141.5Q322 177 322 240Q322 287 309.5 317.0Q297 347 279.5 364.0Q262 381 247 388L265 384Q255 388 239.5 382.0Q224 376 211.5 358.0Q199 340 199 307Q188 303 169.5 298.0Q151 293 136 293Q110 293 87.5 311.0Q65 329 65 367Q65 402 85.0 424.5Q105 447 133.5 459.0Q162 471 189.0 475.5Q216 480 230 480Q257 480 294.0 467.0Q331 454 367.5 425.5Q404 397 428.0 350.5Q452 304 452 236Q452 158 418.5 105.5Q385 53 331.5 26.5Q278 0 217 0Z" fill="#FFFFFF"/><path transform="translate(517,0) scale(1,-1)" d="M161 0Q124 0 110.0 21.5Q96 43 96 68V513Q96 549 87.0 565.0Q78 581 67.0 586.0Q56 591 50 594Q50 602 57.5 618.0Q65 634 82.5 647.0Q100 660 130 660Q159 660 180.5 644.5Q202 629 214.0 602.0Q226 575 226 540V66Q226 43 212.0 21.5Q198 0 161 0Z" fill="#FFFFFF"/><path transform="translate(793,0) scale(1,-1)" d="M518 0Q462 0 417.5 25.0Q373 50 347.5 94.0Q322 138 322 193V237H452V193Q452 173 459.0 152.5Q466 132 481.0 119.0Q496 106 518 106H569V0Z" fill="#FFFFFF"/><path transform="translate(793,0) scale(1,-1)" d="M121 0Q101 0 83.0 11.5Q65 23 65 53Q65 83 83.0 94.5Q101 106 121 106H217Q268 106 295.0 141.5Q322 177 322 240Q322 287 309.5 317.0Q297 347 279.5 364.0Q262 381 247 388L265 384Q255 388 239.5 382.0Q224 376 211.5 358.0Q199 340 199 307Q188 303 169.5 298.0Q151 293 136 293Q110 293 87.5 311.0Q65 329 65 367Q65 402 85.0 424.5Q105 447 133.5 459.0Q162 471 189.0 475.5Q216 480 230 480Q257 480 294.0 467.0Q331 454 367.5 425.5Q404 397 428.0 350.5Q452 304 452 236Q452 158 418.5 105.5Q385 53 331.5 26.5Q278 0 217 0Z" fill="#FFFFFF"/><path transform="translate(793,0) scale(1,-1)" d="M569 0V106Q580 106 584.5 91.5Q589 77 589 53Q589 29 584.5 14.5Q580 0 569 0Z" fill="#FFFFFF"/><path transform="translate(1362,0) scale(1,-1)" d="M0 0V106H51Q74 106 88.5 119.0Q103 132 110.0 152.5Q117 173 117 193V414Q117 437 131.0 458.5Q145 480 182 480Q219 480 233.0 458.5Q247 437 247 414V193Q247 138 221.5 94.0Q196 50 152.0 25.0Q108 0 51 0Z" fill="#FFFFFF"/><path transform="translate(1362,0) scale(1,-1)" d="M313 0Q257 0 212.5 25.0Q168 50 142.5 94.0Q117 138 117 193H247Q247 173 254.0 152.5Q261 132 276.0 119.0Q291 106 313 106H364V0Z" fill="#FFFFFF"/><path transform="translate(1362,0) scale(1,-1)" d="M364 0V106Q375 106 379.5 91.5Q384 77 384 53Q384 29 379.5 14.5Q375 0 364 0Z" fill="#FFFFFF"/><path transform="translate(1362,0) scale(1,-1)" d="M0 0Q-10 0 -15.0 14.5Q-20 29 -20 53Q-20 77 -15.0 91.5Q-10 106 0 106Z" fill="#FFFFFF"/><path transform="translate(1362,0) scale(1,-1)" d="M263.44444444444446 550.0Q237.03703703703704 550.0 217.51851851851853 569.0Q198 588 198 615Q198.0 641.8965517241379 217.51851851851853 660.948275862069Q237.03703703703704 680.0 263.44444444444446 680.0Q291 680 309.5 660.948275862069Q328.0 641.8965517241379 328 615Q328 588 309.5 569.0Q291 550 263.44444444444446 550.0Z" fill="#FFFFFF"/><path transform="translate(1362,0) scale(1,-1)" d="M101.1625 550.0Q75 550 55.5 569.0Q36 588 36 615Q36.0 641.8965517241379 55.308641975308646 660.948275862069Q74.61728395061729 680.0 100.74074074074073 680.0Q128 680 147.0 660.948275862069Q166.0 641.8965517241379 166 615Q166 588 147.23125 569.0Q128.4625 550.0 101.1625 550.0Z" fill="#FFFFFF"/><path transform="translate(1726,0) scale(1,-1)" d="M0 0V106H252Q298 106 321.5 141.5Q345 177 345 241Q345 312 319.0 343.0Q293 374 241 374Q226 374 213.0 372.5Q200 371 193 369V0H63V369Q63 417 112.5 448.5Q162 480 241 480Q348 480 411.5 417.0Q475 354 475 241Q475 165 447.0 111.0Q419 57 371.5 28.5Q324 0 265 0Z" fill="#FFFFFF"/><path transform="translate(1726,0) scale(1,-1)" d="M0 0Q-10 0 -15.0 14.5Q-20 29 -20 53Q-20 77 -15.0 91.5Q-10 106 0 106Z" fill="#FFFFFF"/><path transform="translate(2261,0) scale(1,-1)" d="M161 0Q124 0 110.0 21.5Q96 43 96 68V513Q96 549 87.0 565.0Q78 581 67.0 586.0Q56 591 50 594Q50 602 57.5 618.0Q65 634 82.5 647.0Q100 660 130 660Q159 660 180.5 644.5Q202 629 214.0 602.0Q226 575 226 540V66Q226 43 212.0 21.5Q198 0 161 0Z" fill="#FFFFFF"/></g></svg></a>
+<div class="who" id="who"></div>
+</div>
+<nav class="nav" id="nav" aria-label="التنقل"></nav>
+<div class="track" aria-label="محطات رحلة الشراكة">
+<div class="st" data-s="1"><i></i><span>تحديد الأولوية</span></div>
+<div class="st" data-s="2"><i></i><span>تقييم الجاهزية</span></div>
+<div class="st" data-s="3"><i></i><span>المطابقة</span></div>
+<div class="st" data-s="4"><i></i><span>التصميم المشترك</span></div>
+<div class="st" data-s="5"><i></i><span>التعاقد والحوكمة</span></div>
+<div class="st" data-s="6"><i></i><span>القياس والتجديد</span></div>
+</div>
+</header>
+<main id="app" aria-live="polite"><p class="sub">جارٍ التحميل…</p></main>
+<p class="foot">امتداد · من الدعم إلى الشراكة. نسخة تجريبية للتجربة وجمع الملاحظات.</p>
+<div class="toast" id="toast" role="status"></div>
+<script>
+{
+const E=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const $=s=>document.querySelector(s);
+const app=$('#app');
+const S={db:null,user:null,uid:null,owner:false,canWrite:true,orgs:{},opps:{},apps:{},members:{},partnerships:{},loaded:{orgs:0,opps:0,apps:0,members:0,partnerships:0},view:null,sel:null,err:null};
+const TYPES={funding:'تمويل ومنح',inkind:'دعم عيني',facilities:'تجهيز مرافق',tech:'دعم تقني واستشاري',capacity:'بناء قدرات ونقل معرفة',volunteer:'تطوع مهني',training:'مسارات تدريب وتوظيف',service:'تعاقد خدمي أو استثمار ذو أثر'};
+const OPP_ST={open:['مفتوحة للتقديم','t'],review:['لدى اللجنة التوجيهية','g'],matched:['تمت المطابقة','p'],closed:['مغلقة','']};
+const APP_ST={submitted:['قيد المراجعة',''],shortlisted:['في القائمة القصيرة','g'],declined:['لم تُقبل','r'],matched:['مطابقة معتمدة','p'],notselected:['لم تُختر هذه المرة','']};
+const DIMS=[
+['الحوكمة والاعتماد','وجود مجلس إدارة فاعل، وترخيص ساري، ولوائح وسياسات معتمدة.'],
+['الشفافية المالية','قوائم مالية مدققة، وفصل واضح للأموال، وتقارير منشورة.'],
+['جودة البرامج والتنفيذ','برامج مجربة بمنهجية واضحة، وخطط تشغيل وجداول زمنية.'],
+['قياس الأثر','مؤشرات محددة للنتائج، وبيانات خط أساس، وتقارير أثر دورية.'],
+['قدرات الفريق','فريق متفرغ بأدوار واضحة، ومسؤول شراكات أو منسق مخصص.'],
+['الخبرة في الشراكات','شراكات سابقة مع القطاع الخاص، وتقارير ختامية أو توصيات.']];
+const LV=['غير موجود حاليًا','موجود جزئيًا أو غير موثّق','موجود وموثّق','ناضج ويُراجع دوريًا'];
+const toast=t=>{const el=$('#toast');el.textContent=t;el.classList.add('on');clearTimeout(toast.t);toast.t=setTimeout(()=>el.classList.remove('on'),2600)};
+const fmt=ts=>ts?new Date(ts).toLocaleDateString('ar-SA-u-ca-gregory-nu-latn',{day:'numeric',month:'long',year:'numeric'}):'';
+const me=()=>S.members[S.uid];
+const myOrg=()=>{const m=me();return m&&S.orgs[m.orgId]};
+const list=o=>Object.entries(o).map(([id,v])=>({id,...v}));
+const tag=(st,map)=>{const x=map[st]||[st,''];return `<span class="tag ${x[1]}">${E(x[0])}</span>`};
+const readiness=org=>org&&org.readiness?org.readiness.score:null;
+const total=a=>{const s=a.scores||{};const f=+s.fit||0,c=+s.cap||0,i=+s.impact||0;if(!f||!c||!i)return null;const r=(a.readiness??0)/100*5;return Math.round(((f*.35+c*.25+i*.25+r*.15)/5)*100)};
+
+async function write(path,data,merge){
+  if(!S.db){toast('الحفظ غير متاح في هذا العرض');return false}
+  try{const ref=S.db.doc(path);merge?await ref.update(data):await ref.set(data);return true}
+  catch(e){if(e&&e.code==='invalid_argument'&&!merge){S.canWrite=false;toast('ليست لديك صلاحية الإضافة. اطلب من مالك الصفحة صلاحية "مساهم".')}else if(e&&e.code==='quota_exceeded'){toast('امتلأت سعة البيانات')}else{toast('تعذّر الحفظ، حاول مرة أخرى')}return false}
+}
+const nid=()=>Date.now().toString(36)+Math.random().toString(36).slice(2,7);
+
+/* ---------- navigation ---------- */
+function tabs(){
+  const m=me(),o=myOrg();const t=[['home','الرئيسية']];
+  if(o&&o.type==='company')t.push(['new','فرصة جديدة']);
+  if(o&&o.type==='nonprofit')t.push(['opportunities','تصفح الفرص'],['readiness','تشخيص الجاهزية'],['applications','طلباتي']);
+  if(o)t.push(['partnerships','شراكاتي']);
+  if(S.owner)t.push(['operations','لوحة التشغيل']);
+  if(!o)t.push(['opportunities','تصفح الفرص']);
+  return t;
+}
+function renderTop(){
+  const cur=S.view||'home';
+  $('#nav').innerHTML=tabs().map(([h,l])=>`<a href="#${h}"${cur===h?' aria-current="page"':''}>${E(l)}</a>`).join('');
+  const o=myOrg();
+  $('#who').innerHTML=o?`<span>${o.type==='company'?'شركة':'جمعية'}:</span> <b>${E(o.name)}</b> <button class="pill" id="swap">تغيير الجهة</button>`:(S.owner?'<b>الجهة المشغّلة</b>':'');
+  const sw=$('#swap');if(sw)sw.onclick=async()=>{if(!S.uid)return;await S.db.doc('members/'+S.uid).delete().catch(()=>{});toast('اختر جهتك من جديد')};
+  let stage={new:1,home:o&&o.type==='company'?1:2,readiness:2,opportunities:2,applications:3,operations:3,partnerships:4}[cur]||1;
+  if(S.sel&&S.sel.kind==='opp')stage=3;
+  if(S.sel&&S.sel.kind==='pship'){const ps=S.partnerships[S.sel.id];if(ps)stage=S.sel.tab||psStage(ps)}
+  document.querySelectorAll('.st').forEach(e=>{e.classList.toggle('now',+e.dataset.s===stage);e.classList.toggle('on',+e.dataset.s<=stage)});
+  document.querySelector('.track').style.setProperty('--p',((stage-1)/5*88)+'%');
+}
+function route(){S.view=(location.hash||'#home').slice(1)||'home';S.sel=null;render()}
+addEventListener('hashchange',route);
+
+/* ---------- views ---------- */
+function render(){
+  renderTop();
+  if(S.err){app.innerHTML=`<h1>تعذّر الوصول إلى البيانات</h1><p class="sub">${E(S.err)}</p>`;return}
+  const ready=S.loaded.orgs&&S.loaded.members&&S.loaded.opps&&S.loaded.apps;
+  if(!ready){app.innerHTML='<p class="sub">جارٍ تحميل البيانات…</p>';return}
+  if(!S.db){app.innerHTML='<h1>سجّل الدخول لاستخدام المنصة</h1><p class="sub">النسخة التجريبية تحفظ البيانات في حسابات المشاركين، فتحتاج إلى تسجيل الدخول في Claude.</p>';return}
+  if(S.sel){return S.sel.kind==='opp'?viewOpp(S.sel.id):viewPship(S.sel.id)}
+  const v=S.view;const o=myOrg();
+  if(!o&&v!=='operations'&&v!=='opportunities')return viewOnboard();
+  ({home:viewHome,partnerships:viewPartnerships,new:viewNew,opportunities:viewBrowse,readiness:viewReadiness,applications:viewMyApps,operations:viewOps}[v]||viewHome)();
+}
+
+function viewOnboard(){
+  let type=null;
+  app.innerHTML=`<h1>أهلًا بك في امتداد</h1>
+  <p class="sub">عرّفنا بجهتك لنبدأ. الشركات تنشر فرص شراكة مبنية على أولوياتها، والجمعيات تقيّم جاهزيتها ثم تتقدّم على الفرص المناسبة.</p>
+  <div class="choice" role="group" aria-label="نوع الجهة">
+   <button class="opt" data-t="company" aria-pressed="false"><h3>أمثّل شركة</h3><span class="sub" style="margin:0">أنشر فرص شراكة وأراجع المتقدمين.</span></button>
+   <button class="opt" data-t="nonprofit" aria-pressed="false"><h3>أمثّل جمعية أو منظمة غير ربحية</h3><span class="sub" style="margin:0">أشخّص جاهزيتي وأتقدّم على الفرص.</span></button>
+  </div>
+  <form class="f rule" id="of" hidden>
+   <label>اسم الجهة<input id="on" required maxlength="120" autocomplete="organization"></label>
+   <div class="two"><label>المدينة<input id="oc" maxlength="60"></label><label id="osl">القطاع<input id="os" maxlength="80"></label></div>
+   <label>نبذة قصيرة <small>اختياري، تظهر للطرف الآخر</small><textarea id="od" maxlength="600"></textarea></label>
+   <div><button class="btn" type="submit">ابدأ</button></div>
+  </form>
+  ${S.owner?'<p class="note">بصفتك مالك المنصة يمكنك أيضًا فتح <a href="#operations">لوحة التشغيل</a> مباشرة. سجّل جهة إن أردت تجربة دور شركة أو جمعية.</p>':''}`;
+  app.querySelectorAll('.opt').forEach(b=>b.onclick=()=>{type=b.dataset.t;app.querySelectorAll('.opt').forEach(x=>x.setAttribute('aria-pressed',x===b));$('#of').hidden=false;$('#osl').firstChild.textContent=type==='company'?'القطاع':'مجال العمل';$('#on').focus()});
+  $('#of').onsubmit=async e=>{e.preventDefault();const name=$('#on').value.trim();if(!name||!type)return;
+    const id=nid();const ok=await write('orgs/'+id,{type,name,city:$('#oc').value.trim(),sector:$('#os').value.trim(),about:$('#od').value.trim(),createdBy:S.uid,createdAt:Date.now()});
+    if(ok&&await write('members/'+S.uid,{orgId:id,at:Date.now()})){toast('تم تسجيل الجهة');location.hash=type==='company'?'#new':'#readiness'}};
+}
+
+function viewHome(){
+  const o=myOrg();if(!o)return viewOnboard();
+  if(o.type==='company'){
+    const opps=list(S.opps).filter(x=>x.orgId===o.id||x.orgId===me().orgId).sort((a,b)=>b.createdAt-a.createdAt);
+    const apps=list(S.apps).filter(a=>opps.some(p=>p.id===a.oppId));
+    app.innerHTML=`<h1>لوحة ${E(o.name)}</h1><p class="sub">انشر فرص الشراكة وراجع المتقدمين، ثم ارفع القائمة القصيرة إلى اللجنة التوجيهية لاعتماد المطابقة.</p>
+    <div class="kpis"><div class="kpi"><b>${opps.filter(x=>x.status==='open').length}</b><span>فرص مفتوحة</span></div><div class="kpi"><b>${apps.length}</b><span>طلبات واردة</span></div><div class="kpi"><b>${opps.filter(x=>x.status==='review').length}</b><span>لدى اللجنة</span></div><div class="kpi"><b>${opps.filter(x=>x.status==='matched').length}</b><span>مطابقات معتمدة</span></div></div>
+    ${myPships().length?`<h2>شراكاتي</h2>${pshipRows(myPships(),'')}<div style="height:28px"></div>`:''}
+    <div class="bar"><h2>فرصي</h2><a class="btn sm" href="#new">+ فرصة جديدة</a></div>
+    <div class="list">${opps.length?opps.map(p=>{const n=apps.filter(a=>a.oppId===p.id).length;return `<div class="row"><div><button class="linky" data-opp="${E(p.id)}">${E(p.title)}</button><div class="meta">${E(TYPES[p.type]||'')} · ${n} ${n===1?'طلب':'طلبات'} · آخر موعد ${E(p.deadline||'—')}</div></div>${tag(p.status,OPP_ST)}</div>`}).join(''):'<div class="empty">لم تنشر فرصًا بعد. ابدأ بموجز الفرصة: ما الأولوية التي تريد الشركة أن تحدث فيها أثرًا؟</div>'}</div>`;
+  }else{
+    const r=readiness(o);const mine=list(S.apps).filter(a=>a.orgId===me().orgId);
+    const open=list(S.opps).filter(p=>p.status==='open');
+    app.innerHTML=`<h1>لوحة ${E(o.name)}</h1><p class="sub">ابدأ بتشخيص جاهزيتك، فهو شرط للتقديم وتراه الشركات مع طلبك.</p>
+    <div class="kpis"><div class="kpi"><b>${r==null?'—':r+'%'}</b><span>الجاهزية</span></div><div class="kpi"><b>${open.length}</b><span>فرص مفتوحة</span></div><div class="kpi"><b>${mine.length}</b><span>طلباتي</span></div><div class="kpi"><b>${mine.filter(a=>a.status==='matched').length}</b><span>مطابقات معتمدة</span></div></div>
+    ${r==null?'<div class="note g"><h3>الخطوة الأولى: تشخيص الجاهزية</h3><p style="margin:4px 0 12px">ست محاور، أقل من خمس دقائق.</p><a class="btn sm" href="#readiness">ابدأ التشخيص</a></div>':''}
+    ${myPships().length?`<h2>شراكاتي</h2>${pshipRows(myPships(),'')}<div style="height:28px"></div>`:''}
+    <div class="bar"><h2>أحدث الفرص</h2><a href="#opportunities">كل الفرص</a></div>
+    <div class="list">${open.length?open.sort((a,b)=>b.createdAt-a.createdAt).slice(0,5).map(oppRow).join(''):'<div class="empty">لا توجد فرص مفتوحة حاليًا.</div>'}</div>`;
+  }
+  bindOpp();bindPs();
+}
+function oppRow(p){const c=S.orgs[p.orgId];return `<div class="row"><div><button class="linky" data-opp="${E(p.id)}">${E(p.title)}</button><div class="meta">${E(c?c.name:'')} · ${E(TYPES[p.type]||'')} · ${E(p.region||'')}${p.minReady?' · الجاهزية المطلوبة '+E(p.minReady)+'%':''}</div></div>${tag(p.status,OPP_ST)}</div>`}
+function bindOpp(){app.querySelectorAll('[data-opp]').forEach(b=>b.onclick=()=>{S.sel={kind:'opp',id:b.dataset.opp};render();scrollTo(0,0)})}
+
+function viewNew(){
+  const o=myOrg();if(!o||o.type!=='company'){app.innerHTML='<h1>نشر الفرص متاح للشركات</h1>';return}
+  app.innerHTML=`<h1>موجز فرصة شراكة</h1><p class="sub">المحطة الأولى: حدّد الأولوية التي تريد الشركة أن تحدث فيها أثرًا، وما تقدّمه، ومن تبحث عنه. يظهر الموجز للجمعيات فور نشره.</p>
+  <form class="f" id="nf">
+   <label>عنوان الفرصة<input id="t" required maxlength="140" placeholder="مثال: برنامج تأهيل الشباب لسوق العمل التقني"></label>
+   <div class="two"><label>نوع الدعم<select id="ty">${Object.entries(TYPES).map(([k,v])=>`<option value="${k}">${E(v)}</option>`).join('')}</select></label>
+   <label>مجال الأثر<input id="fo" required maxlength="80" placeholder="التعليم، الصحة، التوظيف…"></label></div>
+   <label>المشكلة أو الأولوية <small>لماذا هذه الفرصة؟ ما الذي تريد الشركة تغييره؟</small><textarea id="pr" required maxlength="1500"></textarea></label>
+   <label>ما تقدّمه الشركة <small>الموارد والخبرات والقنوات المتاحة</small><textarea id="of" required maxlength="1500"></textarea></label>
+   <label>معايير الشريك المطلوب <small>معيار في كل سطر</small><textarea id="cr" maxlength="1500"></textarea></label>
+   <div class="two"><label>النطاق الجغرافي<input id="rg" maxlength="80"></label><label>مدة الشراكة<select id="du"><option>6 أشهر</option><option selected>سنة</option><option>سنتان</option><option>3 سنوات فأكثر</option></select></label></div>
+   <div class="two"><label>الحد الأدنى للجاهزية<select id="mr"><option value="0">بلا حد أدنى</option><option value="50">50%</option><option value="60" selected>60%</option><option value="70">70%</option></select></label><label>آخر موعد للتقديم<input id="dl" type="date" required></label></div>
+   <div class="acts"><button class="btn" type="submit">نشر الفرصة</button><a class="btn ghost" href="#home">إلغاء</a></div>
+  </form>`;
+  $('#nf').onsubmit=async e=>{e.preventDefault();const v=id=>$('#'+id).value.trim();const id=nid();
+    const ok=await write('opps/'+id,{orgId:me().orgId,title:v('t'),type:v('ty'),focus:v('fo'),problem:v('pr'),offer:v('of'),criteria:v('cr').split('\n').map(s=>s.trim()).filter(Boolean).slice(0,20),region:v('rg'),duration:v('du'),minReady:+v('mr'),deadline:v('dl'),status:'open',createdBy:S.uid,createdAt:Date.now()});
+    if(ok){toast('نُشرت الفرصة');location.hash='#home'}};
+}
+
+function viewBrowse(){
+  const o=myOrg();const r=readiness(o);
+  const all=list(S.opps).filter(p=>p.status==='open').sort((a,b)=>b.createdAt-a.createdAt);
+  app.innerHTML=`<h1>فرص الشراكة المفتوحة</h1><p class="sub">${o&&o.type==='nonprofit'?(r==null?'أكمل <a href="#readiness">تشخيص الجاهزية</a> لتتمكن من التقديم.':'جاهزيتك '+r+'%. تظهر الفرص التي تشترط جاهزية أعلى، لكن التقديم عليها غير متاح.'):'كل الفرص التي نشرتها الشركات.'}</p>
+  <div class="two" style="margin-bottom:18px"><label style="font-weight:600;display:grid;gap:6px">بحث<input id="q" type="search" placeholder="عنوان أو مجال"></label><label style="font-weight:600;display:grid;gap:6px">نوع الدعم<select id="fty"><option value="">الكل</option>${Object.entries(TYPES).map(([k,v])=>`<option value="${k}">${E(v)}</option>`).join('')}</select></label></div>
+  <div class="list" id="ol"></div>`;
+  const draw=()=>{const q=$('#q').value.trim(),t=$('#fty').value;const f=all.filter(p=>(!t||p.type===t)&&(!q||(p.title+' '+p.focus).includes(q)));
+    $('#ol').innerHTML=f.length?f.map(oppRow).join(''):'<div class="empty">لا توجد فرص مطابقة.</div>';bindOpp()};
+  $('#q').oninput=draw;$('#fty').onchange=draw;draw();
+}
+
+function viewOpp(id){
+  const p=S.opps[id];if(!p){app.innerHTML='<button class="back" id="bk">→ رجوع</button><p>هذه الفرصة غير موجودة.</p>';$('#bk').onclick=()=>{S.sel=null;render()};return}
+  const c=S.orgs[p.orgId];const o=myOrg();const mineCo=o&&me().orgId===p.orgId;
+  const apps=list(S.apps).filter(a=>a.oppId===id);
+  let body=`<button class="back" id="bk">→ رجوع</button>
+  <div class="bar"><div><h1>${E(p.title)}</h1><p class="sub" style="margin:0">${E(c?c.name:'')} · ${E(TYPES[p.type]||'')} · ${E(p.focus||'')}</p></div>${tag(p.status,OPP_ST)}</div>
+  <div class="grid" style="margin-top:22px"><div class="cell"><h3>المشكلة أو الأولوية</h3><p style="margin:0;white-space:pre-line">${E(p.problem)}</p></div><div class="cell"><h3>ما تقدّمه الشركة</h3><p style="margin:0;white-space:pre-line">${E(p.offer)}</p></div></div>
+  <div class="grid"><div class="cell"><h3>معايير الشريك</h3>${(p.criteria||[]).length?'<ul style="margin:0;padding-inline-start:20px">'+p.criteria.map(x=>'<li>'+E(x)+'</li>').join('')+'</ul>':'<p style="margin:0" class="meta">لم تُحدَّد</p>'}</div><div class="cell"><h3>التفاصيل</h3><p style="margin:0">النطاق: ${E(p.region||'—')}<br>المدة: ${E(p.duration||'—')}<br>الجاهزية المطلوبة: ${p.minReady?E(p.minReady)+'%':'بلا حد أدنى'}<br>آخر موعد: ${E(p.deadline||'—')}</p></div></div>`;
+  if(p.status==='matched'){const ma=S.apps[p.matchedApp];const mine=o&&(me().orgId===p.orgId||(ma&&me().orgId===ma.orgId));if(mine||S.owner)body+=`<div class="note g rule"><h3>اعتُمدت المطابقة مع ${E(ma&&S.orgs[ma.orgId]?S.orgs[ma.orgId].name:'')}</h3><p style="margin:4px 0 12px">انتقلت الشراكة إلى التصميم المشترك.</p><button class="btn" id="gops">افتح مساحة الشراكة</button></div>`}
+  if(mineCo||S.owner)body+=matrix(p,apps,mineCo);
+  else if(o&&o.type==='nonprofit')body+=applyBox(p,o);
+  app.innerHTML=body;$('#bk').onclick=()=>{S.sel=null;render()};
+  bindMatrix(p);bindApply(p);
+  const gp=$('#gops');if(gp)gp.onclick=async()=>{if(!S.partnerships[p.id]&&p.matchedApp)await ensurePship(p.id,p.matchedApp);S.sel={kind:'pship',id:p.id,tab:null};render();scrollTo(0,0)};
+}
+function applyBox(p,o){
+  const mine=list(S.apps).find(a=>a.oppId===p.id&&a.orgId===me().orgId);
+  if(mine)return `<div class="note rule"><h3>تقدّمت على هذه الفرصة</h3><p style="margin:4px 0">${tag(mine.status,APP_ST)} · ${E(fmt(mine.createdAt))}</p></div>`;
+  if(p.status!=='open')return '<div class="note rule">التقديم على هذه الفرصة مغلق.</div>';
+  const r=readiness(o);
+  if(r==null)return '<div class="note g rule"><h3>التقديم يتطلب تشخيص الجاهزية</h3><a class="btn sm" href="#readiness">ابدأ التشخيص</a></div>';
+  if(p.minReady&&r<p.minReady)return `<div class="note rule"><h3>الجاهزية المطلوبة ${E(p.minReady)}% وجاهزيتك ${r}%</h3><p style="margin:4px 0 0">راجع المحاور الأضعف في <a href="#readiness">التشخيص</a>، ثم عد للتقديم.</p></div>`;
+  return `<form class="f rule" id="af"><h2>التقدّم على الفرصة</h2>
+   <label>كيف تخدم جمعيتكم هذه الأولوية؟<textarea id="ap" required maxlength="2000"></textarea></label>
+   <label>النتائج المتوقعة <small>ما الذي سيتغير، ولمن، وكيف سيُقاس؟</small><textarea id="ao" required maxlength="1500"></textarea></label>
+   <label>تجربة سابقة ذات صلة <small>اختياري</small><textarea id="ae" maxlength="1500"></textarea></label>
+   <p class="meta" style="margin:0">يُرفق مع طلبك ملخص جاهزيتك (${r}%).</p>
+   <div><button class="btn teal" type="submit">إرسال الطلب</button></div></form>`;
+}
+function bindApply(p){const f=$('#af');if(!f)return;f.onsubmit=async e=>{e.preventDefault();const o=myOrg();const id=nid();
+  const ok=await write('apps/'+id,{oppId:p.id,orgId:me().orgId,pitch:$('#ap').value.trim(),outcomes:$('#ao').value.trim(),experience:$('#ae').value.trim(),readiness:readiness(o),readinessDims:(o.readiness||{}).dims||[],status:'submitted',scores:{},createdBy:S.uid,createdAt:Date.now()});
+  if(ok){toast('أُرسل طلبك');render()}}}
+
+function matrix(p,apps,mineCo){
+  const sorted=apps.slice().sort((a,b)=>(total(b)??-1)-(total(a)??-1));
+  const sc=(a,k)=>`<select data-a="${E(a.id)}" data-k="${k}" aria-label="${k}" ${mineCo&&p.status==='open'?'':'disabled'}><option value="">—</option>${[1,2,3,4,5].map(n=>`<option${(a.scores||{})[k]==n?' selected':''}>${n}</option>`).join('')}</select>`;
+  const sl=apps.filter(a=>a.status==='shortlisted').length;
+  return `<div class="rule"><div class="bar"><h2>مصفوفة المطابقة</h2><span class="meta">${apps.length} ${apps.length===1?'طلب':'طلبات'}</span></div>
+  <p class="sub">قيّم كل جمعية من 1 إلى 5 في الملاءمة والقدرة والأثر المتوقع. المجموع موزون: الملاءمة 35%، والقدرة 25%، والأثر 25%، والجاهزية 15%.</p>
+  ${apps.length?`<div class="scroll"><table class="stack"><thead><tr><th>الجمعية</th><th>الجاهزية</th><th>الملاءمة</th><th>القدرة</th><th>الأثر</th><th>المجموع</th><th>الحالة</th><th></th></tr></thead><tbody>${sorted.map(a=>{const org=S.orgs[a.orgId];const t=total(a);return `<tr><td><details><summary style="cursor:pointer;font-weight:600">${E(org?org.name:'جهة')}</summary><p style="white-space:pre-line;margin:8px 0 4px">${E(a.pitch)}</p><p style="white-space:pre-line;margin:4px 0" class="meta">النتائج: ${E(a.outcomes)}</p>${a.experience?`<p style="white-space:pre-line;margin:4px 0" class="meta">الخبرة: ${E(a.experience)}</p>`:''}</details></td><td class="n">${a.readiness==null?'—':E(a.readiness)+'%'}</td><td>${sc(a,'fit')}</td><td>${sc(a,'cap')}</td><td>${sc(a,'impact')}</td><td class="n"><b>${t==null?'—':t}</b></td><td>${tag(a.status,APP_ST)}</td><td>${mineCo&&p.status==='open'?`<div class="acts"><button class="btn sm ${a.status==='shortlisted'?'ghost':''}" data-sl="${E(a.id)}">${a.status==='shortlisted'?'إزالة':'للقائمة القصيرة'}</button>${a.status==='submitted'?`<button class="btn sm ghost" data-dc="${E(a.id)}">اعتذار</button>`:''}</div>`:''}</td></tr>`}).join('')}</tbody></table></div>`:'<div class="empty">لم تصل طلبات بعد.</div>'}
+  ${mineCo&&p.status==='open'?`<div class="note"><h3>رفع القائمة القصيرة إلى اللجنة التوجيهية</h3><p style="margin:4px 0 12px">في القائمة ${sl} ${sl===1?'جمعية':'جمعيات'}. بعد الرفع يُغلق التقديم، وتعتمد اللجنة المطابقة النهائية.</p><button class="btn" id="toRev" ${sl?'':'disabled'}>رفع القائمة القصيرة</button></div>`:''}
+  ${mineCo&&p.status==='open'?`<p class="meta"><button class="back" id="closeOpp" style="margin:0">إغلاق الفرصة دون مطابقة</button></p>`:''}</div>`;
+}
+function bindMatrix(p){
+  app.querySelectorAll('select[data-a]').forEach(s=>s.onchange=async()=>{const a=S.apps[s.dataset.a];const scores={...(a.scores||{}),[s.dataset.k]:+s.value||null};await write('apps/'+s.dataset.a,{scores},true)});
+  app.querySelectorAll('[data-sl]').forEach(b=>b.onclick=async()=>{const a=S.apps[b.dataset.sl];await write('apps/'+b.dataset.sl,{status:a.status==='shortlisted'?'submitted':'shortlisted'},true)});
+  app.querySelectorAll('[data-dc]').forEach(b=>b.onclick=async()=>{await write('apps/'+b.dataset.dc,{status:'declined'},true)});
+  const tr=$('#toRev');if(tr)tr.onclick=async()=>{if(await write('opps/'+p.id,{status:'review',reviewAt:Date.now()},true))toast('رُفعت القائمة القصيرة إلى اللجنة')};
+  const co=$('#closeOpp');if(co)co.onclick=async()=>{if(await write('opps/'+p.id,{status:'closed'},true))toast('أُغلقت الفرصة')};
+}
+
+function viewReadiness(){
+  const o=myOrg();if(!o||o.type!=='nonprofit'){app.innerHTML='<h1>التشخيص متاح للجمعيات</h1>';return}
+  const prev=(o.readiness||{}).dims||[];
+  app.innerHTML=`<h1>تشخيص الجاهزية للشراكة</h1><p class="sub">المحطة الثانية: قيّم جمعيتك بصدق في ستة محاور. النتيجة شرط للتقديم، وتراها الشركة مع طلبك، وتساعدك على معرفة ما تحتاج تطويره.</p>
+  <form id="rf">${DIMS.map(([t,d],i)=>`<fieldset class="q" style="border:0;border-bottom:1px solid var(--line);margin:0;padding:18px 0"><legend style="padding:0"><h3 style="margin:0">${i+1}. ${E(t)}</h3></legend><p class="meta" style="margin:2px 0 0">${E(d)}</p><div class="ops">${LV.map((l,j)=>`<label><input type="radio" name="d${i}" value="${j+1}" required${prev[i]==j+1?' checked':''}>${E(l)}</label>`).join('')}</div></fieldset>`).join('')}
+  <div class="bar rule" style="align-items:center"><div style="flex:1;min-width:220px"><div class="big" id="rs">—</div><div class="meter" style="margin-top:10px;max-width:420px"><i id="rm" style="width:0"></i></div></div><button class="btn teal" type="submit">حفظ النتيجة</button></div></form>
+  <div id="weak"></div>`;
+  const calc=()=>{const v=DIMS.map((_,i)=>+(new FormData($('#rf')).get('d'+i)||0));const n=v.filter(Boolean).length;const s=n?Math.round(v.reduce((a,b)=>a+b,0)/(DIMS.length*4)*100):null;$('#rs').textContent=s==null?'—':s+'%';$('#rm').style.width=(s||0)+'%';
+    const w=v.map((x,i)=>[x,i]).filter(([x])=>x&&x<=2);$('#weak').innerHTML=w.length?`<div class="note g"><h3>محاور تحتاج تطويرًا</h3><p style="margin:4px 0 0">${w.map(([,i])=>E(DIMS[i][0])).join('، ')}</p></div>`:'';return {v,s,n}};
+  $('#rf').onchange=calc;calc();
+  $('#rf').onsubmit=async e=>{e.preventDefault();const {v,s,n}=calc();if(n<DIMS.length)return;
+    if(await write('orgs/'+me().orgId,{readiness:{dims:v,score:s,at:Date.now()}},true)){toast('حُفظت نتيجة الجاهزية');location.hash='#opportunities'}};
+}
+
+function viewMyApps(){
+  const mine=list(S.apps).filter(a=>a.orgId===me().orgId).sort((a,b)=>b.createdAt-a.createdAt);
+  app.innerHTML=`<h1>طلباتي</h1><p class="sub">تابع حالة كل طلب. عند اعتماد المطابقة تنتقل الشراكة إلى التصميم المشترك.</p>
+  <div class="list">${mine.length?mine.map(a=>{const p=S.opps[a.oppId];const c=p&&S.orgs[p.orgId];return `<div class="row"><div><button class="linky" data-opp="${E(a.oppId)}">${E(p?p.title:'فرصة محذوفة')}</button><div class="meta">${E(c?c.name:'')} · قُدِّم ${E(fmt(a.createdAt))}</div></div>${tag(a.status,APP_ST)}</div>`}).join(''):'<div class="empty">لم تتقدّم على أي فرصة بعد. <a href="#opportunities">تصفح الفرص</a></div>'}</div>`;
+  bindOpp();
+}
+
+function viewOps(){
+  if(!S.owner){app.innerHTML='<h1>لوحة التشغيل لمالك المنصة</h1><p class="sub">تظهر هذه اللوحة للجهة المشغّلة فقط.</p>';return}
+  const opps=list(S.opps),apps=list(S.apps),orgs=list(S.orgs);
+  const rev=opps.filter(p=>p.status==='review');
+  app.innerHTML=`<h1>لوحة التشغيل واللجنة التوجيهية</h1><p class="sub">تابع مسار الشراكات، واعتمد المطابقة النهائية للفرص المرفوعة من الشركات.</p>
+  <div class="kpis"><div class="kpi"><b>${orgs.filter(o=>o.type==='company').length}</b><span>شركات</span></div><div class="kpi"><b>${orgs.filter(o=>o.type==='nonprofit').length}</b><span>جمعيات</span></div><div class="kpi"><b>${opps.filter(p=>p.status==='open').length}</b><span>فرص مفتوحة</span></div><div class="kpi"><b>${apps.length}</b><span>طلبات</span></div><div class="kpi"><b>${pships().filter(x=>x.status==='active').length}</b><span>شراكات جارية</span></div></div>
+  <h2>قرارات تجديد بانتظار اللجنة</h2>
+  ${pshipRows(pships().filter(x=>x.decision&&x.decision.status==='proposed'&&x.status==='active'),'لا توجد قرارات تجديد معلّقة.')}
+  <h2 style="margin-top:28px">الشراكات القائمة</h2>
+  ${pshipRows(pships(),'لا توجد شراكات بعد.')}
+  <h2 style="margin-top:28px">قوائم قصيرة بانتظار قرار اللجنة</h2>
+  <div class="list">${rev.length?rev.map(p=>{const c=S.orgs[p.orgId];const sl=apps.filter(a=>a.oppId===p.id&&a.status==='shortlisted').sort((a,b)=>(total(b)??-1)-(total(a)??-1));
+    return `<div style="padding:16px 0;border-bottom:1px solid var(--line)"><div class="bar"><div><button class="linky" data-opp="${E(p.id)}" style="background:none;border:0;padding:0;cursor:pointer;font-weight:600;font-size:17px">${E(p.title)}</button><div class="meta">${E(c?c.name:'')} · رُفعت ${E(fmt(p.reviewAt))}</div></div></div>
+    <div class="scroll" style="margin-top:8px"><table class="stack"><thead><tr><th>الجمعية</th><th>الجاهزية</th><th>المجموع</th><th></th></tr></thead><tbody>${sl.map(a=>{const org=S.orgs[a.orgId];const t=total(a);return `<tr><td>${E(org?org.name:'')}</td><td class="n">${a.readiness==null?'—':E(a.readiness)+'%'}</td><td class="n"><b>${t==null?'—':t}</b></td><td><button class="btn sm teal" data-ok="${E(a.id)}" data-p="${E(p.id)}">اعتماد المطابقة</button></td></tr>`}).join('')}</tbody></table></div>
+    <button class="back" data-ret="${E(p.id)}" style="margin-top:10px">إعادة الفرصة إلى الشركة</button></div>`}).join(''):'<div class="empty">لا توجد قوائم قصيرة بانتظار القرار.</div>'}</div>
+  <h2 class="rule" style="border:0;padding:0">كل الفرص</h2>
+  <div class="list">${opps.length?opps.sort((a,b)=>b.createdAt-a.createdAt).map(p=>{const n=apps.filter(a=>a.oppId===p.id).length;const c=S.orgs[p.orgId];return `<div class="row"><div><button class="linky" data-opp="${E(p.id)}">${E(p.title)}</button><div class="meta">${E(c?c.name:'')} · ${n} ${n===1?'طلب':'طلبات'}</div></div>${tag(p.status,OPP_ST)}</div>`}).join(''):'<div class="empty">لم تُنشر فرص بعد.</div>'}</div>`;
+  bindOpp();bindPs();
+  app.querySelectorAll('[data-ok]').forEach(b=>b.onclick=async()=>{const pid=b.dataset.p,aid=b.dataset.ok;
+    for(const a of list(S.apps).filter(a=>a.oppId===pid&&a.id!==aid&&(a.status==='shortlisted'||a.status==='submitted')))await write('apps/'+a.id,{status:'notselected'},true);
+    await write('apps/'+aid,{status:'matched',matchedAt:Date.now()},true);
+    if(await write('opps/'+pid,{status:'matched',matchedApp:aid,matchedAt:Date.now()},true)){await ensurePship(pid,aid);toast('اعتُمدت المطابقة وفُتحت مساحة الشراكة')}});
+  app.querySelectorAll('[data-ret]').forEach(b=>b.onclick=async()=>{if(await write('opps/'+b.dataset.ret,{status:'open'},true))toast('أُعيدت الفرصة إلى الشركة')});
+}
+
+/* ---------- partnerships: stations 4–6 ---------- */
+const CLAUSES=[
+['scope','نطاق الشراكة وأهدافها','تتعاون الجهتان على تنفيذ "{t}" وفق نظرية التغيير والمؤشرات المعتمدة في التصميم المشترك.'],
+['term','المدة','مدة الشراكة {d} تبدأ من تاريخ التوقيع، وتُراجع في منتصفها.'],
+['money','الالتزامات المالية وجدول الدفعات','تلتزم الشركة بما ورد في جدول التكلفة المعتمد، وتُصرف الدفعات على مراحل مرتبطة بتحقق المخرجات.'],
+['report','التقارير والقياس','ترفع الجمعية تقرير متابعة دوريًا يتضمن قيم المؤشرات المشتركة، ويُناقش في اجتماع لجنة الشراكة.'],
+['data','الملكية الفكرية والبيانات','تبقى بيانات المستفيدين لدى الجمعية وتُحمى وفق الأنظمة، ويُتفق كتابيًا على أي نشر مشترك للنتائج.'],
+['escalate','التصعيد وحل الخلاف','يُعالج أي خلاف عبر مسار التصعيد المعتمد في هذه الاتفاقية قبل أي إجراء آخر.'],
+['end','الإنهاء والتجديد','يُتخذ قرار التجديد أو التوسع أو الإنهاء بناءً على نتائج القياس، ويحق لأي طرف الإنهاء بإشعار مسبق مدته 60 يومًا.']];
+const ESC=['فريقا التنفيذ في الجهتين','لجنة الشراكة المشتركة','اللجنة التوجيهية للمنصة'];
+const DEC={renew:'تجديد بالنطاق نفسه',expand:'تجديد مع التوسع',adjust:'تجديد مع تعديل التصميم',close:'إنهاء الشراكة'};
+const PS_ST={4:['التصميم المشترك','t'],5:['التعاقد والحوكمة','t'],6:['القياس والتجديد','t'],renewed:['جُددت','p'],closed:['انتهت','']};
+const pships=()=>list(S.partnerships);
+const sideOf=ps=>{const m=me();if(!m)return null;if(m.orgId===ps.companyOrg)return 'company';if(m.orgId===ps.nonprofitOrg)return 'nonprofit';return null};
+const myPships=()=>{const m=me();return m?pships().filter(p=>p.companyOrg===m.orgId||p.nonprofitOrg===m.orgId):[]};
+const psTitle=ps=>{const p=S.opps[ps.oppId];return p?p.title:'شراكة'};
+const psStage=ps=>ps.status==='renewed'||ps.status==='closed'?6:ps.stage;
+function pshipRows(arr,empty){
+  return `<div class="list">${arr.length?arr.sort((a,b)=>b.createdAt-a.createdAt).map(ps=>{const c=S.orgs[ps.companyOrg],n=S.orgs[ps.nonprofitOrg];const st=ps.status&&ps.status!=='active'?ps.status:ps.stage;
+  return `<div class="row"><div><button class="linky" data-ps="${E(ps.id)}">${E(psTitle(ps))}</button><div class="meta">${E(c?c.name:'')} × ${E(n?n.name:'')}${ps.decision&&ps.decision.status==='proposed'?' · قرار تجديد بانتظار اللجنة':''}</div></div>${tag(st,PS_ST)}</div>`}).join(''):`<div class="empty">${empty}</div>`}</div>`;
+}
+function bindPs(){app.querySelectorAll('[data-ps]').forEach(b=>b.onclick=()=>{S.sel={kind:'pship',id:b.dataset.ps,tab:null};render();scrollTo(0,0)})}
+async function ensurePship(oppId,appId){
+  const p=S.opps[oppId],a=S.apps[appId];if(!p||!a)return false;
+  if(S.partnerships[oppId])return true;
+  return write('partnerships/'+oppId,{oppId,appId,companyOrg:p.orgId,nonprofitOrg:a.orgId,stage:4,status:'active',design:{costs:[],indicators:[]},approvals:{},contract:{},signatures:{},reviews:[],createdAt:Date.now()});
+}
+function viewPartnerships(){
+  const mine=myPships();
+  app.innerHTML=`<h1>شراكاتي</h1><p class="sub">الشراكات التي اعتمدت اللجنة التوجيهية مطابقتها. تبدأ كل شراكة بالتصميم المشترك، ثم التعاقد، ثم القياس حتى قرار التجديد.</p>${pshipRows(mine,'لا توجد شراكات بعد. تبدأ الشراكة عند اعتماد المطابقة.')}`;
+  bindPs();
+}
+
+function viewPship(id){
+  const ps=S.partnerships[id]?{id,...S.partnerships[id]}:null;
+  if(!ps){app.innerHTML='<button class="back" id="bk">→ رجوع</button><p>هذه الشراكة غير موجودة.</p>';$('#bk').onclick=()=>{S.sel=null;render()};return}
+  const side=sideOf(ps);const c=S.orgs[ps.companyOrg],n=S.orgs[ps.nonprofitOrg];
+  const cur=psStage(ps);const tab=S.sel.tab||cur;S.sel.tab=tab;
+  const stepState=s=>s<cur||ps.status==='renewed'||ps.status==='closed'?'مكتملة':s===cur?'جارية':'لم تبدأ';
+  app.innerHTML=`<button class="back" id="bk">→ رجوع</button>
+  <div class="bar"><div><h1>${E(psTitle(ps))}</h1><p class="sub" style="margin:0">${E(c?c.name:'')} × ${E(n?n.name:'')}${side?' · أنت تمثّل '+(side==='company'?'الشركة':'الجمعية'):S.owner?' · عرض الجهة المشغّلة':''}</p></div>${tag(ps.status&&ps.status!=='active'?ps.status:ps.stage,PS_ST)}</div>
+  <div class="steps4" role="tablist">${[4,5,6].map(s=>`<button role="tab" aria-selected="${tab===s}" data-tab="${s}" ${s>cur?'disabled':''}><b>${s}. ${E(PS_ST[s][0])}</b><span>${stepState(s)}</span></button>`).join('')}</div>
+  <div id="ps"></div>`;
+  $('#bk').onclick=()=>{S.sel=null;render()};
+  app.querySelectorAll('[data-tab]').forEach(b=>b.onclick=()=>{S.sel.tab=+b.dataset.tab;render()});
+  renderTop();
+  const box=$('#ps');
+  if(tab===4)stDesign(ps,side,box);else if(tab===5)stContract(ps,side,box);else stMeasure(ps,side,box);
+}
+
+/* station 4 */
+function stDesign(ps,side,box){
+  const d=ps.design||{};const edit=!!side&&ps.stage===4;const ap=ps.approvals||{};
+  const ro=edit?'':'readonly';const dis=edit?'':'disabled';
+  const ta=(k,label,hint)=>`<label>${label}${hint?` <small>${hint}</small>`:''}<textarea data-d="${k}" ${ro} maxlength="2000">${E(d[k]||'')}</textarea></label>`;
+  const costs=(d.costs||[]).slice(),inds=(d.indicators||[]).slice();
+  box.innerHTML=`<div class="rule"><h2>التصميم المشترك</h2><p class="sub">يعدّه الطرفان معًا: لماذا نعمل، وماذا سنفعل، ومن يتولى ماذا، وكم يكلّف، وكيف نعرف أننا نجحنا. يعتمده كل طرف من جهته، ثم تنتقل الشراكة إلى التعاقد.</p>
+  <form class="f" id="df" style="max-width:none">
+  <h3>نظرية التغيير</h3>
+  <div class="two">${ta('problem','المشكلة','ما الذي نريد تغييره؟')}${ta('activities','الأنشطة','ما الذي سننفذه؟')}${ta('outputs','المخرجات','ما الذي سينتج مباشرة؟ أعداد، منتجات')}${ta('outcomes','النتائج المتوقعة','ما التغيير الذي سيحدث للمستفيدين؟')}</div>
+  <h3 style="margin-top:8px">الأدوار والمسؤوليات</h3>
+  <div class="two">${ta('roleCompany','مسؤوليات الشركة')}${ta('roleNonprofit','مسؤوليات الجمعية')}</div>
+  <h3 style="margin-top:8px">التكلفة</h3>
+  <div class="scroll"><table><thead><tr><th>البند</th><th>المبلغ (ريال)</th><th>الجهة المتحملة</th><th></th></tr></thead><tbody id="ct"></tbody><tfoot><tr><td><b>الإجمالي</b></td><td class="n"><b id="ctot"></b></td><td colspan="2"></td></tr></tfoot></table></div>
+  ${edit?'<div><button class="btn sm ghost" type="button" id="addc">+ بند تكلفة</button></div>':''}
+  <h3 style="margin-top:8px">المؤشرات المشتركة</h3>
+  <p class="meta" style="margin:-8px 0 0">تُقاس هذه المؤشرات في المحطة السادسة. حدّد خط الأساس والمستهدف بالأرقام.</p>
+  <div class="scroll"><table><thead><tr><th>المؤشر</th><th>الوحدة</th><th>خط الأساس</th><th>المستهدف</th><th></th></tr></thead><tbody id="it"></tbody></table></div>
+  ${edit?'<div><button class="btn sm ghost" type="button" id="addi">+ مؤشر</button></div>':''}
+  ${ta('learning','خطة التعلم','متى نراجع؟ وما الأسئلة التي نريد الإجابة عنها؟')}
+  ${edit?'<div class="acts"><button class="btn" type="submit">حفظ التصميم</button></div>':''}
+  </form></div>
+  <div class="note ${ap.company&&ap.nonprofit?'':'g'}"><h3>الاعتماد</h3>
+  <p style="margin:4px 0 12px">الشركة: ${ap.company?'اعتمدت في '+E(fmt(ap.company.at)):'لم تعتمد بعد'} · الجمعية: ${ap.nonprofit?'اعتمدت في '+E(fmt(ap.nonprofit.at)):'لم تعتمد بعد'}</p>
+  ${edit&&!ap[side]?`<button class="btn teal" id="apd" ${(inds.length&&d.outcomes)?'':'disabled'}>اعتماد التصميم من جهتي</button>${inds.length&&d.outcomes?'':'<p class="meta" style="margin:8px 0 0">يلزم تعبئة النتائج المتوقعة ومؤشر واحد على الأقل قبل الاعتماد.</p>'}`:''}
+  ${ps.stage>4?'<p style="margin:0">اعتُمد التصميم من الطرفين، وانتقلت الشراكة إلى التعاقد.</p>':''}</div>`;
+  const drawC=()=>{$('#ct').innerHTML=costs.length?costs.map((r,i)=>`<tr><td><input data-c="${i}" data-f="item" value="${E(r.item)}" ${ro} aria-label="البند"></td><td><input data-c="${i}" data-f="amount" type="number" min="0" step="any" value="${E(r.amount)}" ${ro} aria-label="المبلغ" style="max-width:140px"></td><td><select data-c="${i}" data-f="payer" ${dis} aria-label="الجهة">${[['company','الشركة'],['nonprofit','الجمعية'],['shared','مشترك']].map(([k,v])=>`<option value="${k}"${r.payer===k?' selected':''}>${v}</option>`).join('')}</select></td><td>${edit?`<button type="button" class="back" data-rc="${i}" style="margin:0">حذف</button>`:''}</td></tr>`).join(''):'<tr><td colspan="4" class="meta">لا توجد بنود بعد.</td></tr>';
+    $('#ctot').textContent=costs.reduce((a,r)=>a+(+r.amount||0),0).toLocaleString('en-US');
+    app.querySelectorAll('[data-rc]').forEach(b=>b.onclick=()=>{costs.splice(+b.dataset.rc,1);drawC()})};
+  const drawI=()=>{$('#it').innerHTML=inds.length?inds.map((r,i)=>`<tr><td><input data-i="${i}" data-f="name" value="${E(r.name)}" ${ro} aria-label="المؤشر"></td><td><input data-i="${i}" data-f="unit" value="${E(r.unit)}" ${ro} aria-label="الوحدة" style="max-width:120px"></td><td><input data-i="${i}" data-f="baseline" type="number" step="any" value="${E(r.baseline)}" ${ro} aria-label="خط الأساس" style="max-width:110px"></td><td><input data-i="${i}" data-f="target" type="number" step="any" value="${E(r.target)}" ${ro} aria-label="المستهدف" style="max-width:110px"></td><td>${edit?`<button type="button" class="back" data-ri="${i}" style="margin:0">حذف</button>`:''}</td></tr>`).join(''):'<tr><td colspan="5" class="meta">لا توجد مؤشرات بعد.</td></tr>';
+    app.querySelectorAll('[data-ri]').forEach(b=>b.onclick=()=>{inds.splice(+b.dataset.ri,1);drawI()})};
+  drawC();drawI();
+  if(!edit)return;
+  box.oninput=e=>{const t=e.target;if(t.dataset.c!=null){costs[+t.dataset.c]={...costs[+t.dataset.c],[t.dataset.f]:t.value};if(t.dataset.f==='amount')$('#ctot').textContent=costs.reduce((a,r)=>a+(+r.amount||0),0).toLocaleString('en-US')}
+    if(t.dataset.i!=null)inds[+t.dataset.i]={...inds[+t.dataset.i],[t.dataset.f]:t.value}};
+  box.onchange=box.oninput;
+  $('#addc').onclick=()=>{costs.push({item:'',amount:'',payer:'company'});drawC()};
+  $('#addi').onclick=()=>{inds.push({name:'',unit:'',baseline:'',target:''});drawI()};
+  $('#df').onsubmit=async e=>{e.preventDefault();const nd={};app.querySelectorAll('[data-d]').forEach(t=>nd[t.dataset.d]=t.value.trim());
+    nd.costs=costs.filter(r=>r.item&&String(r.item).trim()).map(r=>({item:String(r.item).trim(),amount:+r.amount||0,payer:r.payer||'company'}));
+    nd.indicators=inds.filter(r=>r.name&&String(r.name).trim()).map(r=>({name:String(r.name).trim(),unit:String(r.unit||'').trim(),baseline:r.baseline===''?null:+r.baseline,target:r.target===''?null:+r.target}));
+    const hadAp=ap.company||ap.nonprofit;
+    if(await write('partnerships/'+ps.id,{design:nd,approvals:{company:null,nonprofit:null}},true))toast(hadAp?'حُفظ التصميم، وأُلغيت الاعتمادات السابقة لأن التصميم تغيّر':'حُفظ التصميم')};
+  const apd=$('#apd');if(apd)apd.onclick=async()=>{const na={...ap,[side]:{at:Date.now(),by:S.uid}};const both=na.company&&na.nonprofit;
+    if(await write('partnerships/'+ps.id,both?{approvals:na,stage:5,designAt:Date.now()}:{approvals:na},true)){toast(both?'اعتُمد التصميم من الطرفين. انتقلت الشراكة إلى التعاقد':'اعتمدت التصميم من جهتك');if(both)S.sel.tab=5}};
+}
+
+/* station 5 */
+function stContract(ps,side,box){
+  const p=S.opps[ps.oppId]||{};const k=ps.contract||{};const sg=ps.signatures||{};const edit=!!side&&ps.stage===5;const ro=edit?'':'readonly';const dis=edit?'':'disabled';
+  const cl=CLAUSES.map(([id,t,tpl])=>[id,t,(k.clauses||{})[id]??tpl.replace('{t}',p.title||'').replace('{d}',p.duration||'')]);
+  const mem=(k.committee||[{name:'',side:'company',role:'رئيس اللجنة'},{name:'',side:'nonprofit',role:'عضو'}]).slice();
+  const esc=k.escalation||ESC;
+  box.innerHTML=`<div class="rule"><h2>التعاقد والحوكمة</h2><p class="sub">اتفاقية نموذجية مبنية على التصميم المعتمد، ولجنة شراكة مشتركة، ومسار تصعيد واضح. يوقّع الطرفان داخل المنصة، ثم تبدأ مرحلة القياس.</p>
+  <form class="f" id="kf" style="max-width:none">
+  <h3>بنود الاتفاقية</h3>
+  ${cl.map(([id,t,v],i)=>`<label>${i+1}. ${E(t)}<textarea data-k="${id}" ${ro} maxlength="1500" style="min-height:80px">${E(v)}</textarea></label>`).join('')}
+  <h3 style="margin-top:8px">لجنة الشراكة المشتركة</h3>
+  <div class="scroll"><table><thead><tr><th>الاسم</th><th>الجهة</th><th>الدور</th><th></th></tr></thead><tbody id="mt"></tbody></table></div>
+  ${edit?'<div><button type="button" class="btn sm ghost" id="addm">+ عضو</button></div>':''}
+  <label style="max-width:320px">وتيرة اجتماعات اللجنة<select id="cad" ${dis}>${['شهريًا','كل شهرين','ربع سنوي'].map(x=>`<option${(k.cadence||'شهريًا')===x?' selected':''}>${x}</option>`).join('')}</select></label>
+  <h3 style="margin-top:8px">مسار التصعيد</h3>
+  <div class="two">${esc.map((x,i)=>`<label>المستوى ${i+1}<input data-e="${i}" value="${E(x)}" ${ro} maxlength="120"></label>`).join('')}</div>
+  ${edit?'<div class="acts"><button class="btn" type="submit">حفظ الاتفاقية</button></div>':''}
+  </form></div>
+  <div class="note ${sg.company&&sg.nonprofit?'':'g'}"><h3>التوقيع</h3>
+  <p style="margin:4px 0 10px">الشركة: ${sg.company?E(sg.company.name)+' — '+E(fmt(sg.company.at)):'لم توقّع بعد'}<br>الجمعية: ${sg.nonprofit?E(sg.nonprofit.name)+' — '+E(fmt(sg.nonprofit.at)):'لم توقّع بعد'}</p>
+  ${edit&&!sg[side]?`<form id="sf" class="acts" style="align-items:flex-end"><label style="display:grid;gap:6px;font-weight:600;min-width:240px;flex:1">اسم المفوَّض بالتوقيع<input id="sn" required maxlength="80"></label><button class="btn teal" type="submit" ${k.savedAt?'':'disabled'}>التوقيع من جهتي</button></form>${k.savedAt?'':'<p class="meta" style="margin:8px 0 0">احفظ الاتفاقية أولًا.</p>'}`:''}
+  <p class="meta" style="margin:10px 0 0">التوقيع داخل النسخة التجريبية للتوثيق فقط، ولا يغني عن توقيع العقد الرسمي.</p></div>`;
+  const drawM=()=>{$('#mt').innerHTML=mem.map((r,i)=>`<tr><td><input data-m="${i}" data-f="name" value="${E(r.name)}" ${ro} aria-label="الاسم"></td><td><select data-m="${i}" data-f="side" ${dis} aria-label="الجهة"><option value="company"${r.side==='company'?' selected':''}>الشركة</option><option value="nonprofit"${r.side==='nonprofit'?' selected':''}>الجمعية</option><option value="operator"${r.side==='operator'?' selected':''}>الجهة المشغّلة</option></select></td><td><input data-m="${i}" data-f="role" value="${E(r.role)}" ${ro} aria-label="الدور"></td><td>${edit?`<button type="button" class="back" data-rm="${i}" style="margin:0">حذف</button>`:''}</td></tr>`).join('');
+    app.querySelectorAll('[data-rm]').forEach(b=>b.onclick=()=>{mem.splice(+b.dataset.rm,1);drawM()})};
+  drawM();
+  if(!edit)return;
+  box.oninput=e=>{const t=e.target;if(t.dataset.m!=null)mem[+t.dataset.m]={...mem[+t.dataset.m],[t.dataset.f]:t.value}};box.onchange=box.oninput;
+  $('#addm').onclick=()=>{mem.push({name:'',side:'company',role:''});drawM()};
+  $('#kf').onsubmit=async e=>{e.preventDefault();const clauses={};app.querySelectorAll('[data-k]').forEach(t=>clauses[t.dataset.k]=t.value.trim());
+    const escalation=[...app.querySelectorAll('[data-e]')].map(t=>t.value.trim());
+    const nk={clauses,committee:mem.filter(r=>String(r.name||'').trim()).map(r=>({name:String(r.name).trim(),side:r.side,role:String(r.role||'').trim()})),cadence:$('#cad').value,escalation,savedAt:Date.now()};
+    const had=sg.company||sg.nonprofit;
+    if(await write('partnerships/'+ps.id,{contract:nk,signatures:{company:null,nonprofit:null}},true))toast(had?'حُفظت الاتفاقية، وأُلغيت التوقيعات السابقة لأن النص تغيّر':'حُفظت الاتفاقية')};
+  const sf=$('#sf');if(sf)sf.onsubmit=async e=>{e.preventDefault();const name=$('#sn').value.trim();if(!name)return;const ns={...sg,[side]:{name,at:Date.now(),by:S.uid}};const both=ns.company&&ns.nonprofit;
+    if(await write('partnerships/'+ps.id,both?{signatures:ns,stage:6,signedAt:Date.now()}:{signatures:ns},true)){toast(both?'وُقّعت الاتفاقية. بدأت مرحلة القياس':'وقّعت من جهتك');if(both)S.sel.tab=6}};
+}
+
+/* station 6 */
+function stMeasure(ps,side,box){
+  const inds=(ps.design||{}).indicators||[];const revs=(ps.reviews||[]).slice().sort((a,b)=>(b.date||'').localeCompare(a.date||''));
+  const done=ps.status==='renewed'||ps.status==='closed';const edit=!!side&&ps.stage===6&&!done;const dc=ps.decision||null;
+  const latest=i=>{for(const r of revs){const v=(r.values||[])[i];if(v!==null&&v!==undefined&&v!=='')return +v}return null};
+  const prog=(ind,v)=>{const b=+ind.baseline||0,t=+ind.target;if(v==null||!isFinite(t)||t===b)return null;return Math.max(0,Math.min(100,Math.round((v-b)/(t-b)*100)))};
+  const avg=(()=>{const a=inds.map((x,i)=>prog(x,latest(i))).filter(x=>x!=null);return a.length?Math.round(a.reduce((s,x)=>s+x,0)/a.length):null})();
+  box.innerHTML=`<div class="rule"><h2>القياس والتجديد</h2><p class="sub">يسجّل الطرفان قيم المؤشرات المشتركة في كل مراجعة دورية، ثم يُبنى قرار التجديد أو التوسع أو الإنهاء على النتائج، وتعتمده اللجنة التوجيهية.</p>
+  <div class="kpis"><div class="kpi"><b>${avg==null?'—':avg+'%'}</b><span>متوسط التقدم نحو المستهدفات</span></div><div class="kpi"><b>${revs.length}</b><span>مراجعات دورية</span></div><div class="kpi"><b>${inds.length}</b><span>مؤشرات مشتركة</span></div></div>
+  <h3>بطاقة القياس المشتركة</h3>
+  <div class="list">${inds.length?inds.map((x,i)=>{const v=latest(i),pr=prog(x,v);return `<div class="row" style="display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr) auto;gap:16px"><div><b>${E(x.name)}</b><div class="meta">خط الأساس ${E(x.baseline??'—')} · المستهدف ${E(x.target??'—')} ${E(x.unit||'')}</div></div><div><div class="meter"><i style="width:${pr||0}%"></i></div></div><div class="n" style="font-variant-numeric:tabular-nums;white-space:nowrap"><b>${v==null?'—':E(v)}</b> <span class="meta">${pr==null?'':pr+'%'}</span></div></div>`}).join(''):'<div class="empty">لا توجد مؤشرات في التصميم المعتمد.</div>'}</div>
+  ${edit&&inds.length?`<form class="f rule" id="rvf" style="max-width:none"><h3>إضافة مراجعة دورية</h3>
+   <div class="two"><label>الفترة<input id="rp" required maxlength="60" placeholder="مثال: الربع الأول"></label><label>تاريخ المراجعة<input id="rd" type="date" required></label></div>
+   <div class="two">${inds.map((x,i)=>`<label>${E(x.name)} <small>${E(x.unit||'')}</small><input data-v="${i}" type="number" step="any"></label>`).join('')}</div>
+   <label>ما الذي تعلمناه؟<textarea id="rl" maxlength="1500"></textarea></label>
+   <label>التحديات والإجراءات المطلوبة<textarea id="rc" maxlength="1500"></textarea></label>
+   <div><button class="btn" type="submit">حفظ المراجعة</button></div></form>`:''}
+  <h3 class="rule" style="border:0;padding:0">سجل المراجعات</h3>
+  <div class="list">${revs.length?revs.map(r=>`<div class="row" style="display:block"><b>${E(r.period)}</b> <span class="meta">· ${E(r.date)} · ${r.side==='company'?'الشركة':'الجمعية'}</span>${r.learning?`<p style="margin:6px 0 0;white-space:pre-line">${E(r.learning)}</p>`:''}${r.challenges?`<p class="meta" style="margin:4px 0 0;white-space:pre-line">التحديات: ${E(r.challenges)}</p>`:''}</div>`).join(''):'<div class="empty">لم تُسجَّل مراجعات بعد.</div>'}</div>
+  <div class="note ${done?'':'g'}" style="margin-top:28px"><h3>قرار التجديد</h3><div id="dcb"></div></div>`;
+  const dcb=$('#dcb');
+  if(done){dcb.innerHTML=`<p style="margin:4px 0 0">اعتمدت اللجنة التوجيهية: <b>${E(DEC[dc&&dc.option]||'')}</b> في ${E(fmt(dc&&dc.approvedAt))}.</p>${dc&&dc.rationale?`<p class="meta" style="margin:6px 0 0;white-space:pre-line">${E(dc.rationale)}</p>`:''}`}
+  else if(dc&&dc.status==='proposed'){
+    dcb.innerHTML=`<p style="margin:4px 0">مقترح الشركة: <b>${E(DEC[dc.option])}</b></p><p class="meta" style="margin:0 0 10px;white-space:pre-line">${E(dc.rationale||'')}</p>
+    <p style="margin:0 0 10px">رأي الجمعية: ${dc.nonprofitView?`<b>${dc.nonprofitView.agree?'موافقة':'تحفّظ'}</b>${dc.nonprofitView.note?' — '+E(dc.nonprofitView.note):''}`:'لم يُسجَّل بعد'}</p>
+    ${side==='nonprofit'&&!dc.nonprofitView?`<form id="nvf" class="f" style="max-width:none"><label>ملاحظة الجمعية<textarea id="nvn" maxlength="1000" style="min-height:70px"></textarea></label><div class="acts"><button class="btn teal" type="submit" data-ag="1">موافقة على المقترح</button><button class="btn ghost" type="submit" data-ag="0">تحفّظ</button></div></form>`:''}
+    ${S.owner?`<div class="acts" style="margin-top:12px"><button class="btn" id="dok" ${dc.nonprofitView?'':'disabled'}>اعتماد القرار (اللجنة التوجيهية)</button><button class="btn ghost" id="dno">إعادة للطرفين</button></div>${dc.nonprofitView?'':'<p class="meta" style="margin:8px 0 0">بانتظار رأي الجمعية قبل الاعتماد.</p>'}`:side?'<p class="meta" style="margin:0">بانتظار اعتماد اللجنة التوجيهية.</p>':''}`;
+  }else if(side==='company'&&ps.stage===6){
+    dcb.innerHTML=revs.length?`<form id="dcf" class="f" style="max-width:none"><label>الخيار المقترح<select id="dco">${Object.entries(DEC).map(([k,v])=>`<option value="${k}">${v}</option>`).join('')}</select></label><label>المبررات بناءً على النتائج<textarea id="dcr" required maxlength="1500"></textarea></label><div><button class="btn" type="submit">رفع المقترح</button></div></form>`:'<p class="meta" style="margin:4px 0 0">سجّل مراجعة دورية واحدة على الأقل قبل اقتراح القرار.</p>';
+  }else dcb.innerHTML='<p class="meta" style="margin:4px 0 0">تقترح الشركة القرار بعد المراجعات الدورية، وتبدي الجمعية رأيها، ثم تعتمده اللجنة التوجيهية.</p>';
+  const rvf=$('#rvf');if(rvf)rvf.onsubmit=async e=>{e.preventDefault();const values=inds.map((_,i)=>{const v=app.querySelector(`[data-v="${i}"]`).value;return v===''?null:+v});
+    const r={id:nid(),period:$('#rp').value.trim(),date:$('#rd').value,values,learning:$('#rl').value.trim(),challenges:$('#rc').value.trim(),side,by:S.uid,at:Date.now()};
+    if(await write('partnerships/'+ps.id,{reviews:[...(ps.reviews||[]),r].slice(-40)},true))toast('حُفظت المراجعة')};
+  const dcf=$('#dcf');if(dcf)dcf.onsubmit=async e=>{e.preventDefault();if(await write('partnerships/'+ps.id,{decision:{option:$('#dco').value,rationale:$('#dcr').value.trim(),status:'proposed',at:Date.now(),by:S.uid,nonprofitView:null}},true))toast('رُفع المقترح')};
+  const nvf=$('#nvf');if(nvf)nvf.querySelectorAll('[data-ag]').forEach(b=>b.onclick=async e=>{e.preventDefault();await write('partnerships/'+ps.id,{decision:{nonprofitView:{agree:b.dataset.ag==='1',note:$('#nvn').value.trim(),at:Date.now()}}},true)});
+  const dok=$('#dok');if(dok)dok.onclick=async()=>{if(await write('partnerships/'+ps.id,{status:dc.option==='close'?'closed':'renewed',decision:{status:'approved',approvedAt:Date.now()}},true))toast('اعتُمد قرار التجديد')};
+  const dno=$('#dno');if(dno)dno.onclick=async()=>{if(await write('partnerships/'+ps.id,{decision:{status:'returned',nonprofitView:null}},true))toast('أُعيد المقترح')};
+}
+
+/* ---------- data ---------- */
+S.view=(location.hash||'#home').slice(1)||'home';
+render();
+(async()=>{
+  const [db,user]=await Promise.all([__demoUse('db'),__demoUse('user')]);
+  S.db=db;S.user=user;
+  if(user){try{S.uid=await user.id();S.owner=!!(await user.isOwner())}catch(e){}}
+  if(!db){for(const k in S.loaded)S.loaded[k]=1;render();return}
+  const tm=setTimeout(()=>{if(!(S.loaded.orgs&&S.loaded.opps)){S.err='لم نتمكن من الوصول إلى البيانات بعد. تحقق من الاتصال ثم أعد فتح الصفحة.';render()}},10000);
+  const sub=(name)=>db.collection(name).onSnapshot(snap=>{const o={};snap.docs.forEach(d=>{if(d.exists)o[d.id]=d.data()});S[name]=o;S.loaded[name]=1;if(Object.values(S.loaded).every(Boolean))clearTimeout(tm);S.err=null;
+    const focus=document.activeElement&&document.activeElement.closest&&document.activeElement.closest('form');if(focus&&name!=='members')return;render()},e=>{S.err='تعذّر الاتصال بالبيانات ('+(e&&e.code||'')+').';render()});
+  ['orgs','opps','apps','members','partnerships'].forEach(sub);
+})();
+S.view=(location.hash||'#home').slice(1)||'home';
+}
+</script>
+</body>
+</html>
